@@ -42,4 +42,4 @@ yarn-error.*
 /android
 
 # Agent files
-AGENTS.md
+*.md

@@ -13,6 +13,8 @@ export default function TabLayout() {
     <Tabs
       screenOptions={{
         tabBarActiveTintColor: Colors[colorScheme].tint,
+        tabBarLabelStyle: { fontFamily: 'HubotSansExpandedBold', fontSize: 10 },
+        headerTitleStyle: { fontFamily: 'HubotSansExpandedBold', fontSize: 16 },
         // Disable the static render of the header on web
         // to prevent a hydration error in React Navigation v6.
         headerShown: useClientOnlyValue(false, true),
