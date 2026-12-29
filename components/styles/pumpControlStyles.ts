@@ -137,6 +137,9 @@ const styles = StyleSheet.create({
   intensityOptionTextSelected: {
     color: '#082450',
   },
+  controlDisabled: {
+    opacity: 0.42,
+  },
   precisionCard: {
     minHeight: 166,
     padding: 20,

@@ -40,6 +40,8 @@ export default function TabOneScreen() {
     intensityLevel,
     setIntensityLevel,
   } = useDevice();
+  const isSprayingRef = useRef(isSpraying);
+  isSprayingRef.current = isSpraying;
   const activeIntensityRange = intensityRanges[intensityLevel];
   const flowTrackWidth = useRef(1);
   const flowStartPercent = useRef(80);
@@ -50,13 +52,32 @@ export default function TabOneScreen() {
 
     setFlowPercent(nextFlowPercent);
     setIntensityLevel(getIntensityLevel(nextFlowPercent));
+    if (nextFlowPercent === 0) {
+      isSprayingRef.current = false;
+      setIsSpraying(false);
+    }
+  }
+
+  function toggleSpraying() {
+    if (isSpraying) {
+      setIsSpraying(false);
+      return;
+    }
+
+    if (flowPercent === 0) {
+      updateFlow(presetFlowPercent[intensityLevel]);
+    }
+
+    setIsSpraying(true);
   }
 
   const flowSliderResponder = useRef(
     PanResponder.create({
-      onStartShouldSetPanResponder: () => true,
-      onMoveShouldSetPanResponder: () => true,
+      onStartShouldSetPanResponder: () => isSprayingRef.current,
+      onMoveShouldSetPanResponder: () => isSprayingRef.current,
       onPanResponderGrant: (event) => {
+        if (!isSprayingRef.current) return;
+
         const usableWidth = Math.max(flowTrackWidth.current - 22, 1);
         const selectedPercent = clampFlowPercent(
           ((event.nativeEvent.locationX - 11) / usableWidth) * 100
@@ -66,6 +87,8 @@ export default function TabOneScreen() {
         updateFlow(selectedPercent);
       },
       onPanResponderMove: (_, gestureState) => {
+        if (!isSprayingRef.current) return;
+
         const usableWidth = Math.max(flowTrackWidth.current - 22, 1);
         const nextPercent = clampFlowPercent(
           flowStartPercent.current + (gestureState.dx / usableWidth) * 100
@@ -105,7 +128,7 @@ export default function TabOneScreen() {
           accessibilityRole="button"
           accessibilityLabel={isSpraying ? 'Stop spray' : 'Start spray'}
           accessibilityHint="Changes the spray control shown in this screen."
-          onPress={() => setIsSpraying(!isSpraying)}
+          onPress={toggleSpraying}
           style={({ pressed }) => [styles.sprayButton, pressed && styles.sprayButtonPressed]}>
           <Image
             accessibilityElementsHidden
@@ -127,10 +150,15 @@ export default function TabOneScreen() {
             return (
               <Pressable
                 key={level}
+                disabled={!isSpraying}
                 accessibilityRole="radio"
-                accessibilityState={{ selected: isSelected }}
+                accessibilityState={{ selected: isSelected, disabled: !isSpraying }}
                 onPress={() => selectIntensity(level)}
-                style={[styles.intensityOption, isSelected && styles.intensityOptionSelected]}>
+                style={[
+                  styles.intensityOption,
+                  isSelected && styles.intensityOptionSelected,
+                  !isSpraying && styles.controlDisabled,
+                ]}>
                 <Text
                   style={[styles.intensityOptionText, isSelected && styles.intensityOptionTextSelected]}>
                   {level}
@@ -156,8 +184,11 @@ export default function TabOneScreen() {
             accessibilityLabel={`Precise flow level ${flowPercent} percent, ${intensityLevel} range ${activeIntensityRange.min} to ${activeIntensityRange.max} percent`}
             accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
             accessibilityRole="adjustable"
+            accessibilityState={{ disabled: !isSpraying }}
             accessibilityValue={{ min: 0, max: 100, now: flowPercent }}
             onAccessibilityAction={(event) => {
+              if (!isSpraying) return;
+
               if (event.nativeEvent.actionName === 'increment') {
                 adjustFlow(5);
               } else if (event.nativeEvent.actionName === 'decrement') {
@@ -167,7 +198,7 @@ export default function TabOneScreen() {
             onLayout={(event) => {
               flowTrackWidth.current = event.nativeEvent.layout.width;
             }}
-            style={styles.flowTrackOuter}>
+            style={[styles.flowTrackOuter, !isSpraying && styles.controlDisabled]}>
             <View pointerEvents="none" style={styles.flowTrackBase}>
               <View style={[styles.flowFill, { width: `${flowPercent}%` }]} />
               {[25, 50, 80].map((rangeBoundary) => (
@@ -192,17 +223,19 @@ export default function TabOneScreen() {
 
           <View style={styles.adjustmentRow}>
             <Pressable
+              disabled={!isSpraying}
               accessibilityRole="button"
               accessibilityLabel="Decrease flow by 5 percent"
               onPress={() => adjustFlow(-5)}
-              style={styles.adjustmentButton}>
+              style={[styles.adjustmentButton, !isSpraying && styles.controlDisabled]}>
               <Text style={styles.adjustmentButtonText}>− 5%</Text>
             </Pressable>
             <Pressable
+              disabled={!isSpraying}
               accessibilityRole="button"
               accessibilityLabel="Increase flow by 5 percent"
               onPress={() => adjustFlow(5)}
-              style={styles.adjustmentButton}>
+              style={[styles.adjustmentButton, !isSpraying && styles.controlDisabled]}>
               <Text style={styles.adjustmentButtonText}>+ 5%</Text>
             </Pressable>
           </View>
