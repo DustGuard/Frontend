@@ -1,11 +1,16 @@
 import { StyleSheet } from 'react-native';
 
 const styles = StyleSheet.create({
-  container: {
+  screen: {
     flex: 1,
+    backgroundColor: '#11120f',
+  },
+  container: {
+    flexGrow: 1,
     alignItems: 'center',
     backgroundColor: '#11120f',
     paddingTop: 40,
+    paddingBottom: 32,
   },
   statusSection: {
     alignItems: 'center',
@@ -227,6 +232,134 @@ const styles = StyleSheet.create({
     fontFamily: 'HubotSansExpandedBold',
     color: '#e5e3dc',
     fontSize: 13,
+  },
+  summarySection: {
+    width: '100%',
+    paddingHorizontal: 20,
+    marginTop: 32,
+    gap: 12,
+  },
+  summaryDivider: {
+    height: 1,
+    backgroundColor: '#444752',
+  },
+  summaryTitle: {
+    fontFamily: 'HubotSansExpandedBold',
+    color: '#e5e3dc',
+    fontSize: 17,
+    lineHeight: 24,
+  },
+  summaryCards: {
+    gap: 14,
+  },
+  summaryCard: {
+    padding: 18,
+    borderRadius: 22,
+    borderWidth: 1,
+    borderColor: '#444752',
+    backgroundColor: '#1d1e1b',
+  },
+  summaryCardHeading: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    justifyContent: 'space-between',
+    gap: 8,
+  },
+  summaryCardTitle: {
+    flexShrink: 1,
+    fontFamily: 'HubotSansExpandedBold',
+    color: '#e5e3dc',
+    fontSize: 12,
+    lineHeight: 18,
+  },
+  summaryCardDetail: {
+    flexShrink: 1,
+    fontFamily: 'HubotSansExpandedBold',
+    color: '#c5c8d1',
+    fontSize: 9,
+    lineHeight: 14,
+    textAlign: 'right',
+  },
+  summaryCardValue: {
+    fontFamily: 'HubotSansExpandedBold',
+    color: '#e5e3dc',
+    fontSize: 23,
+    lineHeight: 30,
+    marginTop: 4,
+  },
+  summaryProgressTrack: {
+    height: 8,
+    marginTop: 10,
+    borderRadius: 4,
+    backgroundColor: '#373833',
+    overflow: 'hidden',
+  },
+  summaryProgressFill: {
+    height: '100%',
+    borderRadius: 4,
+    backgroundColor: '#afc2ff',
+  },
+  weeklyHeading: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+  },
+  weeklySubheading: {
+    fontFamily: 'HubotSansExpandedBold',
+    color: '#c5c8d1',
+    fontSize: 9,
+    lineHeight: 14,
+    marginTop: 3,
+  },
+  weeklyChart: {
+    height: 118,
+    width: '100%',
+    marginTop: 10,
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    gap: 2,
+  },
+  weeklyBarColumn: {
+    flex: 1,
+    alignItems: 'center',
+    // justifyContent: 'flex-end',
+    // gap: 2,
+    padding: 0,
+    margin: 0,
+
+  },
+  weeklyBar: {
+    width: '50%',
+    height: '0%',
+    maxWidth: 30,
+    minWidth: 20,
+    padding: 0,
+    marginBlockEnd: 2.5,
+    borderRadius: 5,
+    backgroundColor: '#373833',
+  },
+  weeklyBarHighest: {
+    backgroundColor: '#afc2ff',
+  },
+  weekdayLabel: {
+    fontFamily: 'HubotSansExpandedBold',
+    color: '#c5c8d1',
+    fontSize: 9,
+    lineHeight: 14,
+  },
+  summaryMessageCard: {
+    padding: 18,
+    borderRadius: 22,
+    borderWidth: 1,
+    borderColor: '#444752',
+    backgroundColor: '#1d1e1b',
+  },
+  summaryMessage: {
+    fontFamily: 'HubotSansExpandedBold',
+    color: '#c5c8d1',
+    fontSize: 11,
+    lineHeight: 18,
   },
 });
 

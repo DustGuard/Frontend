@@ -1,8 +1,12 @@
-import { useRef } from 'react';
-import { Image, PanResponder, Pressable, Text, View } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { Image, PanResponder, Pressable, ScrollView, Text, View } from 'react-native';
 
+import PumpSummarySection from '@/components/PumpSummarySection';
 import styles from '@/components/styles/pumpControlStyles';
 import { useDevice, type IntensityLevel } from '@/context/DeviceContext';
+import { fakePumpDataSource, type PumpDataSource, type PumpSummary } from '@/domain/pumpData';
+
+const pumpDataSource: PumpDataSource = fakePumpDataSource;
 
 const intensityLevels: IntensityLevel[] = ['Low', 'Med', 'High', 'Max'];
 
@@ -32,6 +36,9 @@ function getIntensityLevel(flowPercent: number): IntensityLevel {
 }
 
 export default function TabOneScreen() {
+  const [pumpSummary, setPumpSummary] = useState<PumpSummary | null>(null);
+  const [isPumpSummaryLoading, setIsPumpSummaryLoading] = useState(true);
+  const [hasPumpSummaryError, setHasPumpSummaryError] = useState(false);
   const {
     isSpraying,
     setIsSpraying,
@@ -46,6 +53,27 @@ export default function TabOneScreen() {
   const flowTrackWidth = useRef(1);
   const flowStartPercent = useRef(80);
   const flowRate = isSpraying ? (flowPercent * 0.4).toFixed(1) : '0.0';
+
+  useEffect(() => {
+    let isCurrent = true;
+
+    async function loadPumpSummary() {
+      try {
+        const summary = await pumpDataSource.getPumpSummary();
+        if (isCurrent) setPumpSummary(summary);
+      } catch {
+        if (isCurrent) setHasPumpSummaryError(true);
+      } finally {
+        if (isCurrent) setIsPumpSummaryLoading(false);
+      }
+    }
+
+    void loadPumpSummary();
+
+    return () => {
+      isCurrent = false;
+    };
+  }, []);
 
   function updateFlow(value: number) {
     const nextFlowPercent = clampFlowPercent(value);
@@ -108,7 +136,10 @@ export default function TabOneScreen() {
   }
 
   return (
-    <View style={styles.container}>
+    <ScrollView
+      style={styles.screen}
+      contentContainerStyle={styles.container}
+      showsVerticalScrollIndicator={false}>
       <View style={styles.statusSection}>
         <View style={styles.statusPill}>
           <View style={[styles.statusDot, !isSpraying && styles.statusDotOff]} />
@@ -241,6 +272,12 @@ export default function TabOneScreen() {
           </View>
         </View>
       </View>
-    </View>
+
+      <PumpSummarySection
+        isLoading={isPumpSummaryLoading}
+        hasError={hasPumpSummaryError}
+        summary={pumpSummary}
+      />
+    </ScrollView>
   );
 }

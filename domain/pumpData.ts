@@ -17,7 +17,7 @@ export interface PumpDataSource {
 }
 
 const fakePumpSummary: PumpSummary = {
-  remainingWaterLiters: 780,
+  remainingWaterLiters: 200,
   tankCapacityLiters: 1000,
   todayWaterUsedLiters: 480,
   dailyWaterLimitLiters: 1000,
