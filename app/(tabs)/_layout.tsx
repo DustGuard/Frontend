@@ -1,29 +1,36 @@
 import { SymbolView } from 'expo-symbols';
 import { Tabs } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { useColorScheme } from '@/components/useColorScheme';
+import { useAppTheme } from '@/context/ThemeContext';
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
+  const { theme } = useAppTheme();
+  const insets = useSafeAreaInsets();
 
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: colorScheme === 'dark' ? '#afc2ff' : '#0647ae',
-        tabBarInactiveTintColor: '#c5c8d1',
+        tabBarActiveTintColor: theme.colors.accent,
+        tabBarInactiveTintColor: theme.colors.textMuted,
+        tabBarItemStyle: { marginHorizontal: 5, marginVertical: 6, borderRadius: 22 },
         tabBarLabelStyle: { fontFamily: 'HubotSansExpandedBold', fontSize: 10 },
         headerTitleStyle: { fontFamily: 'HubotSansExpandedBold', fontSize: 16 },
         headerShown: false,
         tabBarStyle: {
-          backgroundColor: colorScheme === 'dark' ? '#292a27' : '#2e302d',
-          borderTopColor: colorScheme === 'dark' ? '#444752' : '#444752',
-          height: 58,
-          marginHorizontal: 20,
-          marginBottom: 14,
-          borderRadius: 30,
+          backgroundColor: theme.colors.tabBarBackground,
+          height: 68 + insets.bottom,
+          paddingBottom: insets.bottom,
+          paddingTop: 2,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          borderRadius: 0,
+          borderTopWidth: 0,
+          elevation: 0,
+          shadowOpacity: 0,
           position: 'absolute',
         },
-        tabBarItemStyle: { paddingVertical: 5 },
       }}>
       <Tabs.Screen
         name="index"
@@ -52,6 +59,23 @@ export default function TabLayout() {
                 ios: 'calendar',
                 android: 'calendar_month',
                 web: 'calendar_month',
+              }}
+              tintColor={color}
+              size={20}
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="settings"
+        options={{
+          title: 'Settings',
+          tabBarIcon: ({ color }) => (
+            <SymbolView
+              name={{
+                ios: 'gearshape.fill',
+                android: 'settings',
+                web: 'settings',
               }}
               tintColor={color}
               size={20}

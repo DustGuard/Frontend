@@ -43,3 +43,6 @@ yarn-error.*
 
 # Agent files
 *.md
+
+# MCP Files
+.serena 

@@ -1,43 +1,19 @@
 import { StyleSheet } from 'react-native';
 
-export function createScheduleSprayStyles(isDark: boolean) {
-  const colors = isDark
-    ? {
-        background: '#11120f',
-        card: '#1d1e1b',
-        input: '#10110f',
-        text: '#e5e3dc',
-        muted: '#c5c8d1',
-        border: '#444752',
-        accent: '#afc2ff',
-        accentText: '#082450',
-        inactiveTrack: '#373833',
-        activeTrack: '#afc2ff',
-        thumb: '#e5e3dc',
-      }
-    : {
-        background: '#faf8f1',
-        card: '#f3f1e9',
-        input: '#ffffff',
-        text: '#242522',
-        muted: '#4c505d',
-        border: '#c4c9d8',
-        accent: '#0647ae',
-        accentText: '#ffffff',
-        inactiveTrack: '#d8d7d1',
-        activeTrack: '#0647ae',
-        thumb: '#ffffff',
-      };
+import type { AppTheme } from '@/constants/theme';
+
+export function createScheduleSprayStyles(theme: AppTheme) {
+  const { colors } = theme;
 
   return StyleSheet.create({
     screen: {
       flex: 1,
-      backgroundColor: colors.background,
+      backgroundColor: colors.pageBackground,
     },
     content: {
       paddingHorizontal: 20,
       paddingTop: 24,
-      paddingBottom: 92,
+      paddingBottom: 24,
       gap: 32,
     },
     formCard: {
@@ -45,12 +21,12 @@ export function createScheduleSprayStyles(isDark: boolean) {
       borderRadius: 24,
       borderWidth: 1,
       borderColor: colors.border,
-      backgroundColor: colors.card,
+      backgroundColor: colors.cardBackground,
       gap: 22,
     },
     formTitle: {
       fontFamily: 'HubotSansExpandedBold',
-      color: colors.text,
+      color: colors.textPrimary,
       fontSize: 22,
       lineHeight: 29,
     },
@@ -64,7 +40,7 @@ export function createScheduleSprayStyles(isDark: boolean) {
     },
     fieldLabel: {
       fontFamily: 'HubotSansExpandedBold',
-      color: colors.text,
+      color: colors.textPrimary,
       fontSize: 13,
       lineHeight: 18,
     },
@@ -74,13 +50,13 @@ export function createScheduleSprayStyles(isDark: boolean) {
       borderColor: colors.border,
       borderRadius: 18,
       paddingHorizontal: 16,
-      backgroundColor: colors.input,
-      color: colors.text,
+      backgroundColor: colors.inputBackground,
+      color: colors.textPrimary,
       fontFamily: 'HubotSansExpandedBold',
       fontSize: 12,
     },
     inputPlaceholder: {
-      color: colors.muted,
+      color: colors.textMuted,
     },
     segmentGroup: {
       minHeight: 44,
@@ -90,7 +66,7 @@ export function createScheduleSprayStyles(isDark: boolean) {
       borderWidth: 1,
       borderColor: colors.border,
       borderRadius: 24,
-      backgroundColor: colors.input,
+      backgroundColor: colors.inputBackground,
     },
     segmentOption: {
       flex: 1,
@@ -105,7 +81,7 @@ export function createScheduleSprayStyles(isDark: boolean) {
     },
     segmentText: {
       fontFamily: 'HubotSansExpandedBold',
-      color: colors.muted,
+      color: colors.textMuted,
       fontSize: 11,
     },
     segmentTextSelected: {
@@ -119,12 +95,12 @@ export function createScheduleSprayStyles(isDark: boolean) {
     durationTrack: {
       height: 16,
       justifyContent: 'center',
-      backgroundColor: colors.inactiveTrack,
+      backgroundColor: colors.inactive,
       overflow: 'hidden',
     },
     durationFill: {
       height: '100%',
-      backgroundColor: '#ffffff',
+      backgroundColor: colors.controlFill,
     },
     saveButton: {
       minHeight: 50,
@@ -147,7 +123,7 @@ export function createScheduleSprayStyles(isDark: boolean) {
     },
     savedTitle: {
       fontFamily: 'HubotSansExpandedBold',
-      color: colors.text,
+      color: colors.textPrimary,
       fontSize: 18,
       lineHeight: 24,
     },
@@ -164,7 +140,7 @@ export function createScheduleSprayStyles(isDark: boolean) {
       borderWidth: 1,
       borderColor: colors.border,
       borderRadius: 24,
-      backgroundColor: colors.card,
+      backgroundColor: colors.cardBackground,
     },
     savedText: {
       flex: 1,
@@ -172,24 +148,24 @@ export function createScheduleSprayStyles(isDark: boolean) {
     },
     savedLabel: {
       fontFamily: 'HubotSansExpandedBold',
-      color: colors.text,
+      color: colors.textPrimary,
       fontSize: 15,
       lineHeight: 20,
     },
     savedDetails: {
       fontFamily: 'HubotSansExpandedBold',
-      color: colors.muted,
+      color: colors.textMuted,
       fontSize: 9,
       lineHeight: 14,
     },
     switchTrack: {
-      color: colors.inactiveTrack,
+      color: colors.inactive,
     },
     switchActive: {
       color: colors.accent,
     },
     switchThumb: {
-      color: '#f3f3f3',
+      color: colors.controlFill,
     },
   });
 }

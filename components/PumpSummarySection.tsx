@@ -1,13 +1,16 @@
 import { Text, View } from 'react-native';
 
 import type { PumpSummary } from '@/domain/pumpData';
-import styles from '@/components/styles/pumpControlStyles';
+import createPumpControlStyles from '@/components/styles/pumpControlStyles';
+import { useAppTheme } from '@/context/ThemeContext';
 
 type PumpSummarySectionProps = {
   isLoading: boolean;
   hasError: boolean;
   summary: PumpSummary | null;
 };
+
+type PumpControlStyles = ReturnType<typeof createPumpControlStyles>;
 
 function formatLiters(liters: number) {
   return `${liters.toLocaleString('en-US')} L`;
@@ -19,7 +22,17 @@ function formatLabel(value: string) {
     .replace(/^./, (firstLetter) => firstLetter.toUpperCase());
 }
 
-function SummaryCard({ title, value, detail }: { title: string; value: string; detail?: string }) {
+function SummaryCard({
+  title,
+  value,
+  detail,
+  styles,
+}: {
+  title: string;
+  value: string;
+  detail?: string;
+  styles: PumpControlStyles;
+}) {
   return (
     <View style={styles.summaryCard}>
       <Text style={styles.summaryCardTitle}>{title}</Text>
@@ -34,6 +47,9 @@ export default function PumpSummarySection({
   hasError,
   summary,
 }: PumpSummarySectionProps) {
+  const { theme } = useAppTheme();
+  const styles = createPumpControlStyles(theme);
+
   return (
     <View style={styles.summarySection}>
       <View style={styles.summaryDivider} />
@@ -52,21 +68,25 @@ export default function PumpSummarySection({
       ) : (
         <View style={styles.summaryCards}>
           <SummaryCard
+            styles={styles}
             title="Pump"
             value={summary.isPumpRunning ? 'Running' : 'Stopped'}
             detail={`${formatLabel(summary.mode)} mode`}
           />
           <SummaryCard
+            styles={styles}
             title="Tank State"
             value={formatLabel(summary.tankState)}
             detail={`Dust: ${formatLabel(summary.dustState)} (${summary.dustLpoPercent}% LPO)`}
           />
           <SummaryCard
+            styles={styles}
             title="Total Water Used"
             value={formatLiters(summary.totalWaterUsedLiters)}
             detail="Cumulative device total"
           />
           <SummaryCard
+            styles={styles}
             title="Reported Total Cost"
             value={`${summary.totalWaterCostEtb.toLocaleString('en-US')} ETB`}
             detail="Cumulative device total"
